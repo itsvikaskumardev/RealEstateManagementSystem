@@ -1,0 +1,63 @@
+﻿using Shared.Cqrs.Abstractions;
+using Shared.Cqrs.Handlers;
+using RealEstate.Application.Common.Exceptions;
+using RealEstate.Application.Common.Interfaces;
+using Microsoft.EntityFrameworkCore;
+using RealEstate.Domain.Enums;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+using RealEstate.Domain.Entities;
+
+namespace RealEstate.Application.Property.Commands
+{
+    public record UpdatePropertyStatusCommand : ICommand<UpdatePropertyStatusResponse>
+    {
+        public Guid PropertyId { get; init; }
+        public PropertyStatus Status { get; init; }
+    }
+
+    public record UpdatePropertyStatusResponse
+    {
+        public bool Success { get; init; }
+        public string Message { get; init; } = string.Empty;
+        public Guid PropertyId { get; init; }
+        public string Status { get; init; } = string.Empty;
+    }
+
+    public class UpdatePropertyStatusCommandHandler(
+        IApplicationDbContext dbContext,
+        ICurrentUserService currentUser)
+        : ICommandHandler<UpdatePropertyStatusCommand, UpdatePropertyStatusResponse>
+    {
+        public async Task<UpdatePropertyStatusResponse> HandleAsync(
+            UpdatePropertyStatusCommand request,
+            CancellationToken ct)
+        {
+            if (currentUser.UserId is null)
+                throw new UnauthorizedException("Not authenticated");
+
+            var property = await dbContext.Properties
+                .FirstOrDefaultAsync(p => p.Id == request.PropertyId, ct);
+
+            if (property is null)
+                throw new NotFoundException(nameof(Property), request.PropertyId);
+
+            if (property.SellerId != currentUser.UserId)
+                throw new ForbiddenAccessException("Not authorized");
+
+            property.Status = request.Status;
+
+            await dbContext.SaveChangesAsync(ct);
+
+            return new UpdatePropertyStatusResponse
+            {
+                Success = true,
+                Message = "Property status updated successfully",
+                PropertyId = property.Id,
+                Status = property.Status.ToString()
+            };
+        }
+    }
+}

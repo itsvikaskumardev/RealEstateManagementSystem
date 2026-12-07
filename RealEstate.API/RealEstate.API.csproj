@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>0c750df2-3f3a-48dd-9315-7f2880630e2d</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="logs\**" />
+    <Content Remove="logs\**" />
+    <EmbeddedResource Remove="logs\**" />
+    <None Remove="logs\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Asp.Versioning.Http" Version="10.0.0" />
+    <PackageReference Include="CassandraCSharpDriver" Version="3.22.0" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.11" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.11">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Scalar.AspNetCore" Version="2.17.1" />
+    <PackageReference Include="Scrutor" Version="7.0.0" />
+    <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+    <PackageReference Include="Serilog.Extensions.Hosting" Version="10.0.0" />
+    <PackageReference Include="Serilog.Sinks.Console" Version="6.1.1" />
+    <PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
+    <PackageReference Include="Serilog.Sinks.PeriodicBatching" Version="5.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RealEstate.ServiceDefaults\RealEstate.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\Shared.Cqrs\Shared.Cqrs.csproj" />
+    <ProjectReference Include="..\RealEstate.Contracts\RealEstate.Contracts.csproj" />
+    <ProjectReference Include="..\RealEstate.Domain\RealEstate.Domain.csproj" />
+    <ProjectReference Include="..\RealEstate.Persistence\RealEstate.Persistence.csproj" />
+    <ProjectReference Include="..\RealEstate.Infrastructure\RealEstate.Infrastructure.csproj" />
+    <ProjectReference Include="..\RealEstate.Admin.Application\RealEstate.Admin.Application.csproj" />
+    <ProjectReference Include="..\RealEstate.Analytics.Application\RealEstate.Analytics.Application.csproj" />
+    <ProjectReference Include="..\RealEstate.Auth.Application\RealEstate.Auth.Application.csproj" />
+    <ProjectReference Include="..\RealEstate.Buyer.Application\RealEstate.Buyer.Application.csproj" />
+    <ProjectReference Include="..\RealEstate.Chats.Application\RealEstate.Chats.Application.csproj" />
+    <ProjectReference Include="..\RealEstate.Contacts.Application\RealEstate.Contacts.Application.csproj" />
+    <ProjectReference Include="..\RealEstate.Documents.Application\RealEstate.Documents.Application.csproj" />
+    <ProjectReference Include="..\RealEstate.Inquiries.Application\RealEstate.Inquiries.Application.csproj" />
+    <ProjectReference Include="..\RealEstate.Notifications.Application\RealEstate.Notifications.Application.csproj" />
+    <ProjectReference Include="..\RealEstate.Property.Application\RealEstate.Property.Application.csproj" />
+    <ProjectReference Include="..\RealEstate.PropertyOffers.Application\RealEstate.PropertyOffers.Application.csproj" />
+    <ProjectReference Include="..\RealEstate.SavedSearches.Application\RealEstate.SavedSearches.Application.csproj" />
+    <ProjectReference Include="..\RealEstate.SiteVisits.Application\RealEstate.SiteVisits.Application.csproj" />
+    <ProjectReference Include="..\RealEstate.Users.Application\RealEstate.Users.Application.csproj" />
+    <ProjectReference Include="..\RealEstate.Wishlist.Application\RealEstate.Wishlist.Application.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.9" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.11.0" />
+    <PackageReference Include="NSubstitute" Version="6.2.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="4.0.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\Shared.Cqrs\Shared.Cqrs.csproj" />
+    <ProjectReference Include="..\..\RealEstate.Contracts\RealEstate.Contracts.csproj" />
+    <ProjectReference Include="..\..\RealEstate.Domain\RealEstate.Domain.csproj" />
+    <ProjectReference Include="..\..\RealEstate.Persistence\RealEstate.Persistence.csproj" />
+    <ProjectReference Include="..\..\RealEstate.Auth.Application\RealEstate.Auth.Application.csproj" />
+    <ProjectReference Include="..\..\RealEstate.Chats.Application\RealEstate.Chats.Application.csproj" />
+    <ProjectReference Include="..\..\RealEstate.Property.Application\RealEstate.Property.Application.csproj" />
+  </ItemGroup>
+
+</Project>

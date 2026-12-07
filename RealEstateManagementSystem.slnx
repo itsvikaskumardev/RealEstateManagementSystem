@@ -1,0 +1,64 @@
+<Solution>
+  <Folder Name="/BuildingBlocks/">
+    <Project Path="RealEstate.Contracts/RealEstate.Contracts.csproj" />
+    <Project Path="RealEstate.Domain/RealEstate.Domain.csproj" />
+    <Project Path="RealEstate.Infrastructure/RealEstate.Infrastructure.csproj" />
+    <Project Path="RealEstate.Persistence/RealEstate.Persistence.csproj" />
+    <Project Path="RealEstate.ServiceDefaults/RealEstate.ServiceDefaults.csproj" />
+    <Project Path="Shared.Cqrs/Shared.Cqrs.csproj" />
+  </Folder>
+  <Folder Name="/Host/">
+    <Project Path="RealEstate.API/RealEstate.API.csproj" />
+    <Project Path="RealEstate.AppHost/RealEstate.AppHost.csproj" />
+  </Folder>
+  <Folder Name="/Modules/" />
+  <Folder Name="/Modules/Admin/">
+    <Project Path="RealEstate.Admin.Application/RealEstate.Admin.Application.csproj" />
+  </Folder>
+  <Folder Name="/Modules/Analytics/">
+    <Project Path="RealEstate.Analytics.Application/RealEstate.Analytics.Application.csproj" />
+  </Folder>
+  <Folder Name="/Modules/Auth/">
+    <Project Path="RealEstate.Auth.Application/RealEstate.Auth.Application.csproj" />
+  </Folder>
+  <Folder Name="/Modules/Buyer/">
+    <Project Path="RealEstate.Buyer.Application/RealEstate.Buyer.Application.csproj" />
+  </Folder>
+  <Folder Name="/Modules/Chats/">
+    <Project Path="RealEstate.Chats.Application/RealEstate.Chats.Application.csproj" />
+  </Folder>
+  <Folder Name="/Modules/Contacts/">
+    <Project Path="RealEstate.Contacts.Application/RealEstate.Contacts.Application.csproj" />
+  </Folder>
+  <Folder Name="/Modules/Documents/">
+    <Project Path="RealEstate.Documents.Application/RealEstate.Documents.Application.csproj" />
+  </Folder>
+  <Folder Name="/Modules/Inquiries/">
+    <Project Path="RealEstate.Inquiries.Application/RealEstate.Inquiries.Application.csproj" />
+  </Folder>
+  <Folder Name="/Modules/Notifications/">
+    <Project Path="RealEstate.Notifications.Application/RealEstate.Notifications.Application.csproj" />
+  </Folder>
+  <Folder Name="/Modules/Property/">
+    <Project Path="RealEstate.Property.Application/RealEstate.Property.Application.csproj" />
+  </Folder>
+  <Folder Name="/Modules/PropertyOffers/">
+    <Project Path="RealEstate.PropertyOffers.Application/RealEstate.PropertyOffers.Application.csproj" />
+  </Folder>
+  <Folder Name="/Modules/SavedSearches/">
+    <Project Path="RealEstate.SavedSearches.Application/RealEstate.SavedSearches.Application.csproj" />
+  </Folder>
+  <Folder Name="/Modules/SiteVisits/">
+    <Project Path="RealEstate.SiteVisits.Application/RealEstate.SiteVisits.Application.csproj" />
+  </Folder>
+  <Folder Name="/Modules/Users/">
+    <Project Path="RealEstate.Users.Application/RealEstate.Users.Application.csproj" />
+  </Folder>
+  <Folder Name="/Modules/Wishlist/">
+    <Project Path="RealEstate.Wishlist.Application/RealEstate.Wishlist.Application.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/RealEstate.UnitTests/RealEstate.UnitTests.csproj" />
+    <Project Path="tests/RealEstate.IntegrationTests/RealEstate.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

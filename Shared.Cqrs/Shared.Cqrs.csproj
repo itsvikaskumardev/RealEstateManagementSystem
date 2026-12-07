@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<PackageId>Shared.Cqrs</PackageId>
+		<Version>1.0.2</Version>
+		<Authors>Vikas</Authors>
+		<RepositoryUrl>https://github.com/itsvikaskumardev/Shared-libraries</RepositoryUrl>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.5" />
+	</ItemGroup>
+
+</Project>

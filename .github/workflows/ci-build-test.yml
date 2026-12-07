@@ -1,0 +1,33 @@
+name: CI - Build and Test RealEstateManagementSystem
+
+on:
+  push:
+    branches:
+      - main
+      - development
+  pull_request:
+    branches:
+      - main
+      - development
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.x'
+
+      - name: Restore dependencies
+        run: dotnet restore RealEstateManagementSystem.slnx
+
+      - name: Build solution
+        run: dotnet build RealEstateManagementSystem.slnx --configuration Release --no-restore
+
+      - name: Run unit and integration tests
+        run: dotnet test RealEstateManagementSystem.slnx --configuration Release --no-build --verbosity normal
